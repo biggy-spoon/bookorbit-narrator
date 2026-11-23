@@ -48,7 +48,11 @@ class KokoroClient(TTSClient):
                 "voice": voice,
                 "response_format": response_format,
             },
-            timeout=120,
+            # Generous timeout - this class is reused for any OpenAI-compatible
+            # provider, and slower/larger models (e.g. Chatterbox) can genuinely take
+            # several minutes for a single chunk, well past what a fast model like
+            # Kokoro ever needs.
+            timeout=600,
         )
         resp.raise_for_status()
         return resp.content
